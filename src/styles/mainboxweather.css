@@ -1,0 +1,26 @@
+.main-box{
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+img{
+  width: 45px;
+  height: 45px;
+}
+
+.city-name{
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.temperature{
+  font-size: 1.8rem;
+}
+
+.description-weather,.range-temperature{
+  font-size: 1.2rem;
+}

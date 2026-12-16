@@ -1,6 +1,9 @@
 import {useState} from 'react'
 import { createPortal } from 'react-dom';
 import {useNavigate} from 'react-router-dom'
+
+import '../styles/header.css'
+
 function HeaderofApp()
 {
     const [city, setCity] = useState("");

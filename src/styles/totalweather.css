@@ -1,0 +1,24 @@
+.weather-container{
+  display: flex;
+  justify-content: center;
+  width: 65vw;
+  gap: 1rem;
+  
+}
+
+.weather-container div{
+  border-radius: 0.5rem;
+  background-color: darkgray;
+  padding: 1rem;
+}
+
+@media(max-width: 768px){
+    .weather-container{
+        flex-direction: column;
+        width: 80vw;
+    }
+  
+    .weather-container div{
+        width: 100%;
+    }
+}

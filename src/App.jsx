@@ -1,6 +1,6 @@
 import {Routes,Route} from 'react-router-dom' 
-import HeaderofApp from './header.jsx'
-import CurrentWeather from './body-weather.jsx'
+import HeaderofApp from './components/HeaderofApp.jsx'
+import CurrentWeather from './components/CurrentWeather.jsx'
 import './App.css'
 
 
