@@ -17,52 +17,58 @@ function CurrentWeather()
   const [report,setReport] = useState(null);
   const [loading,setLoading] = useState(true);
 
+  const [error, setError] = useState(null);
+
   useEffect(()=>{
+    const controller = new AbortController();
+    let timeoutId;
     async function fetchTheWeather()
     {
       
+      setError(null);
       setLoading(true);
       const start = Date.now();
       try{
-        const weatherData = await weatherReportOf(cityname);
+        const weatherData = await weatherReportOf(cityname, controller.signal);
         setReport(weatherData);
         
       }
       catch(err){
-        alert("Your forecast cannot be fetched");
+        if(err.name === "AbortError")
+          return;
+        setError(err.message);
         setReport(null);
       }
-      finally{
-        const elapsed = Date.now() - start;
-        const minDuration = 500; // ms
+    
+      const elapsed = Date.now() - start;
+      const minDuration = 500; // ms
 
-        setTimeout(
-          () => setLoading(false),
-          Math.max(minDuration - elapsed, 0)
-        );
+      timeoutId = setTimeout(
+        () => setLoading(false),
+        Math.max(minDuration - elapsed, 0)
+      );
         
-      }
+      
     }
     fetchTheWeather();
+    return ()=>{
+      controller.abort();
+      clearTimeout(timeoutId);
+    }
   },[cityname])
-  
+
   return(
     <div className="weather-container">
-      {
-        loading
-          ? <Loader />
-          : report == null || Number(report.cod) >= 400
-          ? <NoData />
-          : <TotalWeather theweather={report} />
-      }
+      {loading ? <Loader/> 
+      : error || report == null  
+      ? <NoData message={error ?? undefined}/>
+      :<TotalWeather theweather={report}/>}
+      
+      
     </div>
   );
   
   
 }
-
-
-
-
 
 export default CurrentWeather;

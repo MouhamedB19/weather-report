@@ -1,9 +1,9 @@
-function NoData()
+function NoData({message = "No report to be fetched"})
 {
     return(
       <>
         <div className="box-no-data">
-          <h1>No report to be fetched</h1>
+          <h1>{message}</h1>
         </div>
       </>  
     );
