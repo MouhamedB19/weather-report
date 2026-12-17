@@ -15,7 +15,7 @@ function CurrentWeather()
   const param = useParams();
   const cityname = param.city;
   const [report,setReport] = useState(null);
-  const [loading,setLoading] = useState(false);
+  const [loading,setLoading] = useState(true);
 
   useEffect(()=>{
     async function fetchTheWeather()
@@ -30,6 +30,7 @@ function CurrentWeather()
       }
       catch(err){
         alert("Your forecast cannot be fetched");
+        setReport(null);
       }
       finally{
         const elapsed = Date.now() - start;
@@ -50,7 +51,7 @@ function CurrentWeather()
       {
         loading
           ? <Loader />
-          : report == null || report.code >= 400
+          : report == null || Number(report.cod) >= 400
           ? <NoData />
           : <TotalWeather theweather={report} />
       }

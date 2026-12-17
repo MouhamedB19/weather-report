@@ -1,8 +1,10 @@
+import '../styles/loader.css'
+
 function Loader()
 {
     return(
         <>
-            <div className="main-box">
+            <div className="box">
                 <div className="loader"></div>
             </div>
         </>
