@@ -1,10 +1,18 @@
 import {Routes,Route} from 'react-router-dom' 
+import {useEffect} from 'react'
 import HeaderofApp from './components/HeaderofApp.jsx'
 import CurrentWeather from './components/CurrentWeather.jsx'
 import './App.css'
-
+import listecities from './fonctions_reutilisables/listecities.js'
 
 function App() {
+  useEffect(() =>{
+    async function printCities(){
+      console.log(await listecities("Saint-Louis"));
+    }
+    printCities();
+  },[]);
+  
   return (
     <>
       <HeaderofApp/>
