@@ -12,8 +12,7 @@ import NoData from './NoData.jsx'
 
 function CurrentWeather()
 {
-  const param = useParams();
-  const cityname = param.city;
+  const {lat,lon} = useParams();
   const [report,setReport] = useState(null);
   const [loading,setLoading] = useState(true);
 
@@ -29,9 +28,9 @@ function CurrentWeather()
       setLoading(true);
       const start = Date.now();
       try{
-        const weatherData = await weatherReportOf(cityname, controller.signal);
+        const weatherData = await weatherReportOf(lat,lon, controller.signal);
         setReport(weatherData);
-        
+        console.log(report);
       }
       catch(err){
         if(err.name === "AbortError")
@@ -55,7 +54,7 @@ function CurrentWeather()
       controller.abort();
       clearTimeout(timeoutId);
     }
-  },[cityname])
+  },[lat,lon])
 
   return(
     <div className="weather-container">

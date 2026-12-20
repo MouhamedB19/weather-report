@@ -17,7 +17,7 @@ function App() {
     <>
       <HeaderofApp/>
       <Routes>
-        <Route path={"/city/:city"} element={<CurrentWeather/>}/>
+        <Route path={"/weather/:lat/:lon"} element={<CurrentWeather/>}/>
       </Routes>
     </>
   )
