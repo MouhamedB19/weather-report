@@ -1,16 +1,53 @@
-import {useState} from 'react'
+import {useState, useEffect} from 'react'
 import { createPortal } from 'react-dom';
 import {useNavigate} from 'react-router-dom'
-import listecities from '../fonctions_reutilisables/listecities'
+import listecities from '../fonctions_reutilisables/listecities.js'
 
 import '../styles/header.css'
-
 function HeaderofApp()
 {
     const [city, setCity] = useState("");
-    const [suggestions,setSuggestions] = useState([]);
+    const [suggestions, setSuggestions] = useState([]);
     const [noResult, setNoResult] = useState(false);
     const navigate = useNavigate();
+
+    useEffect(()=>{
+        const query = city.trim();
+        if(query.length < 2)
+            return;
+
+        let cancelled = false;
+        const timer = setTimeout(async ()=>{
+            try{
+                const places = await listecities(query);
+                if(cancelled)
+                    return; 
+                setSuggestions(places);
+                setNoResult(places.length === 0);
+            }
+            catch{
+                if(!cancelled)
+                    setSuggestions([]); 
+            }
+        }, 400);
+
+        return ()=>{
+            cancelled = true;
+            clearTimeout(timer);
+        };
+    },[city]);
+
+    function handleChange(event)
+    {
+        const value = event.target.value;
+        setCity(value);
+        if(value.trim().length < 2)
+        {
+            setSuggestions([]);
+            setNoResult(false);
+        }
+    }
+
     function goToCity(place)
     {
         setSuggestions([]);
@@ -18,44 +55,31 @@ function HeaderofApp()
         navigate(`/weather/${place.lat}/${place.lon}`);
     }
 
-    async function handleSubmit(event)
+    function handleSubmit(event)
     {
         event.preventDefault();
-        if(city.trim() === "")
-            return;
-        try{
-            const places = await listecities(city.trim());
-            setNoResult(places.length === 0);
-            if(places.length === 1)
-                goToCity(places[0]);
-            else
-                setSuggestions(places);
-        }
-        catch{
-            alert("Cannot find the city");
-        }
+        if(suggestions.length === 1)
+            goToCity(suggestions[0]);
     }
+
     return createPortal(
         <>
             <header>
                 <h2>Weather Report</h2>
                 <form onSubmit={handleSubmit}>
-                    <input type="text" className="input-city" placeholder={"City Name"} onChange={(event)=>{
-                        setCity(event.target.value); 
-                        setSuggestions([]);
-                        setNoResult(false);
-                    }}/>{"  "}
+                    <input type="text" className="input-city" placeholder={"City Name"}  onChange={handleChange}/>{"  "}
                     <button type="submit">Submit</button>
+
                     {noResult && <div className="suggestions">No city found</div>}
-                    {suggestions.length > 1 && (
-                    <ul className="suggestions">
-                        {suggestions.map((p)=>(
-                            <li key={`${p.lat}-${p.lon}`}>
-                                <button type="button" onClick={()=>goToCity(p)}>{p.label}</button>
-                            </li>
-                        ))}
-                    </ul>)
-                    }
+                    {suggestions.length > 0 && (
+                        <ul className="suggestions">
+                            {suggestions.map((p)=>(
+                                <li key={`${p.lat}-${p.lon}`}>
+                                    <button type="button" onClick={()=>goToCity(p)}>{p.label}</button>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </form>
             </header>
         </>
