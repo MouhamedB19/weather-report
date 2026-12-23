@@ -2,7 +2,7 @@ import weatherReportOf from '../fonctions_reutilisables/weather.js'
 import{useState, useEffect} from 'react'
 import {useParams} from 'react-router-dom'
 
-
+import getColor from '../fonctions_reutilisables/getColor.js'
 import TotalWeather from './weather-components/TotalWeather.jsx'
 
 import Loader from './Loader.jsx'
@@ -56,6 +56,10 @@ function CurrentWeather()
     }
   },[lat,lon])
 
+  useEffect(() => {
+    document.body.dataset.weather = getColor(report);
+    return () => { delete document.body.dataset.weather; };
+  }, [report]);
   return(
     <div className="weather-container">
       {loading ? <Loader/> 

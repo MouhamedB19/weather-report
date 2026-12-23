@@ -1,0 +1,27 @@
+.champ-reservation{
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 300;
+    padding: 0.5rem;
+    width: 100%;
+    height: 42px;
+    border: none;
+    transition: border 0.3s ease-in-out;
+    -webkit-appearance: none;
+}
+
+.champ-reservation:focus-visible{
+    outline: 2px solid var(--doree);
+    outline-offset: 2px;
+}
+
+.champ-reservation:focus{
+    outline: none;
+    border: 1px solid var(--doree);
+}
+
+
+
+.input-item{
+    text-align: left;
+}

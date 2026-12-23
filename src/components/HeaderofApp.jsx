@@ -2,8 +2,10 @@ import {useState, useEffect} from 'react'
 import { createPortal } from 'react-dom';
 import {useNavigate} from 'react-router-dom'
 import listecities from '../fonctions_reutilisables/listecities.js'
-
+import BoutonStandard from './BoutonStandard.jsx'
+import Input from './Input.jsx'
 import '../styles/header.css'
+
 function HeaderofApp()
 {
     const [city, setCity] = useState("");
@@ -67,15 +69,16 @@ function HeaderofApp()
             <header>
                 <h2>Weather Report</h2>
                 <form onSubmit={handleSubmit}>
-                    <input type="text" className="input-city" placeholder={"City Name"}  onChange={handleChange}/>{"  "}
-                    <button type="submit">Submit</button>
+                    <Input typeInput={"text"} textholder={"City name"} onChange={handleChange}/>{"  "}
+                    <BoutonStandard texte={"Submit"} type={"submit"}/>
 
                     {noResult && <div className="suggestions">No city found</div>}
                     {suggestions.length > 0 && (
-                        <ul className="suggestions">
+                        <ul className="suggestions box">
                             {suggestions.map((p)=>(
                                 <li key={`${p.lat}-${p.lon}`}>
-                                    <button type="button" onClick={()=>goToCity(p)}>{p.label}</button>
+                                    <BoutonStandard texte={p.label} type={"button"} onClick={()=>goToCity(p)}/>
+                                    
                                 </li>
                             ))}
                         </ul>
