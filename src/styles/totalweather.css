@@ -9,6 +9,7 @@
 .weather-container div{
   border-radius: 0.5rem;
   padding: 1rem;
+  
 }
 
 @media(max-width: 768px){

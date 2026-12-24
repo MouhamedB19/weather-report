@@ -10,6 +10,9 @@
     -webkit-appearance: none;
 }
 
+.champ-reservation::placeholder{
+    color: var(--blanc_standard);
+}
 .champ-reservation:focus-visible{
     outline: 2px solid var(--doree);
     outline-offset: 2px;
