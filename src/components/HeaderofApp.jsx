@@ -67,7 +67,7 @@ function HeaderofApp()
     return createPortal(
         <>
             <header>
-                <h2>Weather Report</h2>
+                <h2 className="title">Weather Report</h2>
                 <form onSubmit={handleSubmit}>
                     <Input typeInput={"text"} textholder={"City name"} onChange={handleChange}/>{"  "}
                     <BoutonStandard texte={"Submit"} type={"submit"}/>
