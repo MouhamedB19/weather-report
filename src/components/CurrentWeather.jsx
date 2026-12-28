@@ -62,8 +62,8 @@ function CurrentWeather()
   }, [report]);
   return(
     <div className="weather-container">
-      {loading ? <Loader/> 
-      : error || report == null  
+      {loading ? <Loader/>
+      : error || report == null
       ? <NoData message={error ?? undefined}/>
       :<TotalWeather theweather={report}/>}
       

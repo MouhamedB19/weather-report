@@ -4,7 +4,7 @@ function Loader()
 {
     return(
         <>
-            <div className="box">
+            <div className="box weather-style loader-container">
                 <div className="loader"></div>
             </div>
         </>

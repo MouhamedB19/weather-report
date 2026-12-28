@@ -6,19 +6,16 @@
   
 }
 
-.weather-container div{
-  border-radius: 0.5rem;
-  padding: 1rem;
-  
-}
+
 
 @media(max-width: 768px){
-    .weather-container{
-        flex-direction: column;
-        width: 80vw;
-    }
+  .weather-container{
+    flex-direction: column;
+    width: 80vw;
+  }
+
+  .main-box,.secondary-box{
+    width: 100%;
+  }
   
-    .weather-container div{
-        width: 100%;
-    }
 }

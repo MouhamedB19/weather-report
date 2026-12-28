@@ -7,6 +7,10 @@
   animation: spin 1s linear infinite;
 }
 
+.loader-container{
+  display: flex;
+  justify-content: center;
+}
 
 
 @keyframes spin {

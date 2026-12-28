@@ -7,7 +7,7 @@ function SecondaryBoxWeather({theweather})
 {
   return(
     <>
-      <div className="secondary-box box">
+      <div className="secondary-box box weather-style">
         <ul>
           <li>
             <span className="data-label">Temperature felt</span>

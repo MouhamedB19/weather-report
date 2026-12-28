@@ -9,6 +9,8 @@ function getColor(report) {
     return "rain";
   if (main === "Clear") 
     return "clear";
+  else
+    return "default";
 }
 
 export default getColor;
