@@ -8,9 +8,9 @@
   
 }
 
-img{
-  width: 45px;
-  height: 45px;
+.main-box img{
+  width: 55px;
+  height: 55px;
 }
 
 .city-name{
@@ -24,4 +24,11 @@ img{
 
 .description-weather,.range-temperature{
   font-size: 1.2rem;
+}
+
+@media(max-width: 768px){
+  .main-box img{
+    width: 80px;
+    height: 80px;
+  }
 }
