@@ -23,8 +23,7 @@
     border: 1px solid var(--doree);
 }
 
-
-
 .input-item{
     text-align: left;
+    flex: 2;
 }
