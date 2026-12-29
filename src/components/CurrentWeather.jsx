@@ -1,4 +1,4 @@
-import weatherReportOf from '../fonctions_reutilisables/weather.js'
+import fetchWeather from '../fonctions_reutilisables/weather.js'
 import{useState, useEffect} from 'react'
 import {useParams} from 'react-router-dom'
 
@@ -28,7 +28,7 @@ function CurrentWeather()
       setLoading(true);
       const start = Date.now();
       try{
-        const weatherData = await weatherReportOf(lat,lon, controller.signal);
+        const weatherData = await fetchWeather("weather",lat,lon, controller.signal);
         setReport(weatherData);
         console.log(report);
       }
