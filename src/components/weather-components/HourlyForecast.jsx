@@ -1,6 +1,8 @@
 import {useEffect} from 'react';
 import OneHourForecast from "../OneHourForecast"
 import toForecast from "../../fonctions_reutilisables/forecast.js"
+
+import '../../styles/hourlyforecast.css'
 function HourlyForecast({hoursforecast})
 {
     useEffect(()=>{console.log(hoursforecast)},[hoursforecast]);
@@ -14,7 +16,7 @@ function HourlyForecast({hoursforecast})
     }
     return(
         <>
-            <ul className="list-hours-forecast box">
+            <ul className="list-hours-forecast box weather-style">
                 {hoursList}
             </ul>
         </>

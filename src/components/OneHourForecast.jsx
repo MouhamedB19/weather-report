@@ -1,3 +1,4 @@
+import '../styles/onehourforecast.css'
 function OneHourForecast({hour})
 {
     return(

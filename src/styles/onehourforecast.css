@@ -1,0 +1,10 @@
+.hour-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hour-container img{
+    width: 45px;
+    height: 45px;
+}

@@ -11,6 +11,7 @@ import Loader from './Loader.jsx'
 import NoData from './NoData.jsx'
 import HourlyForecast from './weather-components/HourlyForecast.jsx'
 
+import '../styles/currentweather.css'
 
 function CurrentWeather()
 {
