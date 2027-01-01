@@ -16,10 +16,12 @@ function toForecast({ list, city }) {
     d.max = Math.max(d.max, s.main.temp_max);
 
     const h = Number(local(s.dt).slice(11, 13));
-    if (h >= 11 && h <= 13) d.icon = s.weather[0].icon;
+    if (h >= 11 && h <= 13) 
+      d.icon = s.weather[0].icon;
   }
-
-  return { hours, days: Object.values(days).slice(0, 5) };
+  const res = { hours, days: Object.values(days).slice(0, 5) };
+  console.log(res);
+  return res;
 }
 
 export default toForecast;

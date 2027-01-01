@@ -4,13 +4,13 @@ import{useState, useEffect} from 'react'
 import {useParams} from 'react-router-dom'
 
 import getColor from '../fonctions_reutilisables/getColor.js'
+
 import TotalWeather from './weather-components/TotalWeather.jsx'
 
 import Loader from './Loader.jsx'
 
 import NoData from './NoData.jsx'
-import HourlyForecast from './weather-components/HourlyForecast.jsx'
-
+import TotalForecast from './weather-components/TotalForecast.jsx'
 import '../styles/currentweather.css'
 
 function CurrentWeather()
@@ -44,7 +44,7 @@ function CurrentWeather()
         setReport(null);
         setForecast(null);
       }
-    
+      
       const elapsed = Date.now() - start;
       const minDuration = 500; // ms
 
@@ -78,7 +78,7 @@ function CurrentWeather()
         {loading ? <Loader/>
         : error || forecast == null 
         ? <NoData message={error ?? undefined}/>
-        :<HourlyForecast hoursforecast={toForecast(forecast,forecast.city)["hours"]}/>}
+        :<TotalForecast forecast={toForecast(forecast,forecast.city)}/>}
       </div>
     </div>
     
